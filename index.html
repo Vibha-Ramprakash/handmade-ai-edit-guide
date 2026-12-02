@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The handmade edit · how AI edited my reel</title>
+<meta name="description" content="How Claude edited a build-in-public reel so it looks cut from paper: the one idea, 4 steps, 3 copy-paste prompts and 7 rules. Free guide by @vibha.in.progress.">
+<meta property="og:title" content="The handmade edit · how AI edited my reel">
+<meta property="og:description" content="The one idea, 4 steps, 3 copy-paste prompts and 7 rules behind the paper-look edit.">
+<meta property="og:image" content="img/winner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F3ECDF; --card:#FFFDF8; --ink:#2B1B14; --soft:#6E5A4E; --red:#E9553D; --deep:#C8200F; --blush:#F2AE9F; --line:#E4D8C6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:400 17px/1.6 'Inter Tight',system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(rgba(170,120,98,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(170,120,98,.07) 1px,transparent 1px); background-size:48px 48px; }
+  .wrap { max-width:820px; margin:0 auto; padding:0 20px; }
+  header { padding:56px 0 28px; }
+  .kicker { display:inline-block; background:var(--red); color:#fff; font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border-radius:4px; }
+  h1 { font-weight:900; font-size:clamp(44px,9vw,84px); line-height:.95; letter-spacing:-.035em; margin:18px 0 14px; text-wrap:balance; }
+  h1 em { font-style:normal; color:var(--red); }
+  .lede { font-size:20px; color:var(--soft); max-width:36em; margin:0; }
+  .hand { font-family:'Kalam',cursive; color:var(--deep); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:30px 0 8px; }
+  .stat { background:var(--card); border:2px solid var(--red); border-radius:8px; padding:14px 10px; text-align:center; box-shadow:0 6px 0 rgba(200,32,15,.12); }
+  .stat b { display:block; font-weight:900; font-size:30px; line-height:1; color:var(--deep); }
+  .stat span { font-size:13px; color:var(--soft); }
+  figure { margin:26px 0; }
+  figure img { display:block; width:100%; height:auto; border-radius:8px; border:6px solid var(--card); box-shadow:0 0 0 2px var(--red),0 14px 30px rgba(96,34,16,.18); }
+  figcaption { font-size:14px; color:var(--soft); margin-top:10px; }
+  h2 { font-weight:900; font-size:clamp(30px,5.5vw,44px); line-height:1.05; letter-spacing:-.025em; margin:64px 0 6px; text-wrap:balance; }
+  h2 .n { font-family:'Kalam',cursive; color:var(--red); font-weight:700; margin-right:8px; }
+  h3 { font-weight:800; font-size:21px; margin:26px 0 4px; }
+  p { margin:10px 0; max-width:38em; }
+  .pairs { display:grid; gap:10px; margin:22px 0; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; background:var(--card); border-radius:8px; border:1px solid var(--line); overflow:hidden; }
+  .pair div { padding:14px 16px; }
+  .pair .say { font-family:'Kalam',cursive; font-size:20px; color:var(--deep); border-right:2px dashed var(--blush); }
+  .pair .see { font-size:16px; }
+  .pair small { display:block; font:800 11px/1 'Inter Tight',sans-serif; letter-spacing:.09em; text-transform:uppercase; color:var(--soft); margin-bottom:6px; }
+  .note { background:var(--red); color:#fff; border-radius:8px; padding:16px 18px; font-weight:600; margin:22px 0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .two figure { margin:14px 0; }
+  ol.steps { list-style:none; padding:0; margin:22px 0; counter-reset:s; }
+  ol.steps > li { counter-increment:s; position:relative; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px 18px 18px 70px; margin:12px 0; }
+  ol.steps > li::before { content:counter(s); position:absolute; left:16px; top:14px; width:40px; height:40px; border-radius:6px; background:var(--red); color:#fff; font-weight:900; font-size:22px; display:grid; place-items:center; }
+  ol.steps h3 { margin:0 0 4px; }
+  .prompt { position:relative; background:#2B1B14; color:#FBF3E6; border-radius:8px; padding:44px 16px 16px; margin:12px 0 4px; font:500 14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .prompt::before { content:attr(data-label); position:absolute; left:16px; top:14px; font:800 11px/1 'Inter Tight',sans-serif; letter-spacing:.09em; text-transform:uppercase; color:var(--blush); }
+  .copy { position:absolute; right:10px; top:8px; border:0; border-radius:5px; background:var(--red); color:#fff; font:800 13px/1 'Inter Tight',sans-serif; padding:9px 12px; cursor:pointer; }
+  .copy:active { transform:translateY(1px); }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; padding:0; list-style:none; counter-reset:r; }
+  .rules li { counter-increment:r; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px 14px 52px; position:relative; }
+  .rules li::before { content:counter(r); position:absolute; left:16px; top:12px; font-family:'Kalam',cursive; font-weight:700; font-size:26px; color:var(--red); }
+  .rules b { display:block; }
+  .rules span { font-size:15px; color:var(--soft); }
+  .cta { background:var(--card); border:3px solid var(--red); border-radius:10px; padding:26px 22px; margin:60px 0 20px; box-shadow:0 10px 0 rgba(200,32,15,.14); }
+  .cta h2 { margin:0 0 6px; }
+  .btn { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-weight:800; padding:14px 20px; border-radius:6px; margin:12px 10px 0 0; }
+  .btn.alt { background:transparent; color:var(--deep); box-shadow:inset 0 0 0 2px var(--red); }
+  footer { padding:34px 0 60px; font-size:14px; color:var(--soft); }
+  footer a { color:var(--deep); }
+  @media (max-width:640px) { .stats { grid-template-columns:repeat(2,1fr); } .pair { grid-template-columns:1fr; } .pair .say { border-right:0; border-bottom:2px dashed var(--blush); } .two, .rules { grid-template-columns:1fr; } header { padding-top:36px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="kicker">Free guide · build in public, day 1</span>
+  <h1>The <em>handmade</em> edit</h1>
+  <p class="lede">How AI edited my reel so it looks cut from paper, not generated. One idea, 4 steps, 3 prompts you can copy, 7 rules.</p>
+  <div class="stats">
+    <div class="stat"><b>1</b><span>phone take</span></div>
+    <div class="stat"><b>59 s</b><span>of video</span></div>
+    <div class="stat"><b>18</b><span>painted sheets</span></div>
+    <div class="stat"><b>0</b><span>timelines opened</span></div>
+  </div>
+</header>
+
+<figure>
+  <img src="img/raw-vs-edited.jpg" alt="The edited reel on top and the raw phone take underneath, at the same moment" loading="eager" style="max-width:420px;margin:0 auto">
+  <figcaption style="text-align:center">Same second. Top: what Claude made. Bottom: what I filmed.</figcaption>
+</figure>
+
+<p>I filmed one landscape take on my phone at almost 1am. Then I gave it to Claude and kept sending notes until it looked like something a person cut out with scissors. This page is how that works, so you can try it on your own video.</p>
+<p class="hand" style="font-size:22px">It drafts. You approve. That part never goes away.</p>
+
+<h2><span class="n">1</span>The one idea</h2>
+<p><b>Every picture has to be a picture of the sentence.</b> If you could move a graphic to any other line and it would still fit, it is decoration. Cut it.</p>
+
+<div class="pairs">
+  <div class="pair"><div class="say"><small>What I say</small>"Do underdogs always win?"</div><div class="see"><small>What you see</small>My frame dressed like a winner's photo. The trophy lands on the word "win?", then everything drops away.</div></div>
+  <div class="pair"><div class="say"><small>What I say</small>"Well, I'm about to find out."</div><div class="see"><small>What you see</small>A magnifying glass hops along the line and makes each word bigger as I say it.</div></div>
+  <div class="pair"><div class="say"><small>What I say</small>"Like building in public"</div><div class="see"><small>What you see</small>Scaffolding goes up round my window and a crowd rises to watch.</div></div>
+  <div class="pair"><div class="say"><small>What I say</small>"at whatever state it might be"</div><div class="see"><small>What you see</small>Nothing. Just me, raw, full frame. The line is about being unpolished, so the edit steps back.</div></div>
+  <div class="pair"><div class="say"><small>What I say</small>"every single day"</div><div class="see"><small>What you see</small>A tear-off calendar flipping day 1, 2, 3.</div></div>
+  <div class="pair"><div class="say"><small>What I say</small>"I will see you tomorrow"</div><div class="see"><small>What you see</small>The video itself folds into a paper rocket and leaves.</div></div>
+</div>
+
+<div class="two">
+  <figure><img src="img/winner.jpg" alt="Her video frame surrounded by a paper trophy, medal, laurel and rosette" loading="lazy"><figcaption>"Do underdogs always win?"</figcaption></figure>
+  <figure><img src="img/glass.jpg" alt="A magnifying glass enlarging the word Well on a red road" loading="lazy"><figcaption>"Well, I'm about to find out."</figcaption></figure>
+  <figure><img src="img/public.jpg" alt="Her window on a paper building site with a crowd watching" loading="lazy"><figcaption>"Like building in public"</figcaption></figure>
+  <figure><img src="img/raw.jpg" alt="Her raw footage with a small white caption" loading="lazy"><figcaption>"at whatever state it might be"</figcaption></figure>
+</div>
+
+<div class="note">Test for every graphic: cover the caption. Can you still tell which sentence it belongs to? If not, it goes.</div>
+
+<h2><span class="n">2</span>The 4 steps</h2>
+<ol class="steps">
+  <li><h3>Film one take, the way you talk</h3>
+    <p>Phone, landscape or portrait, no script reading. Leave your pauses in. The edit needs your real timing more than it needs a perfect take.</p></li>
+  <li><h3>Ask for a storyboard, not a video</h3>
+    <p>Give Claude the take and ask it to plan before it makes anything. A storyboard you can click through is where you catch bad ideas while they are still cheap.</p>
+    <div class="prompt" data-label="Prompt A · the plan"><button class="copy">Copy</button>Here is my talking video. Transcribe it with the time of every word.
+
+For each sentence, give me ONE picture that is the sentence itself, not decoration. Tell me:
+- which word it should land on
+- where I sit in the frame while it plays
+- why this picture and not another
+
+Leave at least one moment with no graphics at all, just my face.
+
+Build this as a storyboard I can play and click through. Do not render a final video until I say it is final.</div></li>
+  <li><h3>Paint the pieces, don't draw them in code</h3>
+    <p>The paper look comes from real painted cut-outs. I used Higgsfield's image model. Ask for several objects on one sheet with a plain green background, then have Claude cut each one out.</p>
+    <div class="prompt" data-label="Prompt B · the paper style"><button class="copy">Copy</button>Sprite sheet, [NUMBER] separate objects with wide green gaps, none touching, none cropped: [LIST YOUR OBJECTS, e.g. a trophy cup, a medal on a ribbon, a laurel wreath].
+
+Flat gouache and cut-paper collage illustration, visible paper grain and dry brush texture, slightly uneven hand-cut edges, soft cast shadows between paper layers.
+
+Limited palette only: deep red, coral red, blush pink, warm cream, a little charcoal.
+
+No text, no letters, no numbers, no logos. Solid flat pure chroma green background.</div>
+    <p>Swap the palette line for your own two or three colours. Keep it to one accent colour and one paper colour and the whole video holds together.</p></li>
+  <li><h3>Move them like paper, not like software</h3>
+    <p>This is the step that decides whether it feels handmade. Smooth slides look like an app. Held poses look like stop motion.</p>
+    <div class="prompt" data-label="Prompt C · the movement"><button class="copy">Copy</button>Animate these cut-outs like paper stop motion.
+
+- Held poses, about 8 a second. Nothing slides smoothly.
+- Each piece pops in over 3 poses: small, slightly too big, settled.
+- Hand-cut edges wobble a little a few times a second.
+- Every piece lands on the exact word I say, not before.
+- Sounds: soft ticks and paper flips, kept quiet under my voice. No whooshes.
+
+Show me the storyboard again before any render.</div></li>
+</ol>
+
+<div class="two">
+  <figure><img src="img/wall.jpg" alt="A wall of small windows each holding a paper object, with paper towers on the right" loading="lazy"><figcaption>Every window holds one thing a small company has to do itself.</figcaption></figure>
+  <figure><img src="img/oval.jpg" alt="Eight paper icons arranged in a neat oval around the words actually works" loading="lazy"><figcaption>A messy pile of cards tidies into a ring on "actually works".</figcaption></figure>
+</div>
+
+<h2><span class="n">3</span>7 rules that keep it handmade</h2>
+<ul class="rules">
+  <li><b>One accent colour</b><span>Mine is a warm red on cream paper. The important word is always in it.</span></li>
+  <li><b>Text tucks behind you</b><span>Words beside or above you sit behind your body. Only words under your chin stay in front.</span></li>
+  <li><b>Real logos only</b><span>AI-drawn logos come out wrong. Use the official file or leave it out.</span></li>
+  <li><b>Held poses</b><span>Pop, settle, hold. If it glides, it reads as a template.</span></li>
+  <li><b>A grid you barely see</b><span>A very faint squared-paper grid behind everything. People should only notice it if they look.</span></li>
+  <li><b>Quiet sounds</b><span>Small ticks and flips, well under your voice.</span></li>
+  <li><b>One raw moment</b><span>Somewhere in the video, take everything away and just be on camera.</span></li>
+</ul>
+
+<div class="two">
+  <figure><img src="img/calendar.jpg" alt="A messy paper desk with a to-do list, coffee mug and a tear-off calendar showing day 5" loading="lazy"><figcaption>"the hard stuff, every single day"</figcaption></figure>
+  <figure><img src="img/rocket.jpg" alt="A paper rocket on black next to the words And I will see you tomorrow" loading="lazy"><figcaption>The ending: the video folds into a rocket.</figcaption></figure>
+</div>
+
+<h2><span class="n">4</span>What it really took</h2>
+<p><b>Tools:</b> my phone, Claude (the desktop app), and Higgsfield for the 18 painted sheets.</p>
+<p><b>Time:</b> about a day of sending notes back and forth. The first version was not good. It got good because I kept saying what felt wrong: too boxy, too static, the logic of a picture didn't match the line.</p>
+<p><b>What I never did:</b> open a timeline, keyframe anything, or cut a clip by hand.</p>
+
+<div class="cta">
+  <h2>Don't want to do this by hand?</h2>
+  <p>That is exactly why I'm building <b>Hop</b> 🐇, the world's easiest AI video editor. You film, it edits, you approve. I'm building it in public, one day at a time.</p>
+  <a class="btn" href="https://hopstudio.app/waitlist">Join the Hop waitlist · 50% off at launch</a>
+  <a class="btn alt" href="https://vibha.is/ai-video-studio">Hop Studio · 220+ effects for Claude, $89</a>
+  <p style="font-size:14px;color:var(--soft);margin-top:14px">Hop Studio includes 30 days of the Hop app free.</p>
+</div>
+
+<footer>
+  <p>Made by <a href="https://www.instagram.com/vibha.in.progress/">@vibha.in.progress</a>. Follow along for day 2.</p>
+  <p><b>Licence:</b> free to read and to use for your own personal, non-commercial videos. Not for commercial use and not for resale: please don't sell it, repackage it, or put it in a course, template pack or product. Full terms in the <a href="https://github.com/Vibha-Ramprakash/handmade-ai-edit-guide/blob/main/LICENSE">LICENSE</a>. Claude and Higgsfield are named because I used them; this guide is not affiliated with them.</p>
+</footer>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const t = b.parentNode.cloneNode(true); t.querySelector('.copy').remove(); const text = t.textContent.trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch (e) { const r = document.createRange(); r.selectNodeContents(b.parentNode); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Select + copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
+</script>
+</body>
+</html>
